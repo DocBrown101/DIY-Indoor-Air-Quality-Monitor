@@ -41,8 +41,8 @@ void setup()
 
   setupCo2SensorReader();
   setupLcdAndIcons("Any updates?");
-  setupWiFi();
-  setupUpdateServiceAndUpdate();
+  if (connectWiFi())
+    setupUpdateServiceAndUpdate();
   setupInfluxdbService();
   disconnectWiFi();
 
@@ -108,7 +108,7 @@ void loop()
   if (checkTransmitDataCounterToContinue())
     return;
 
-  waitForWiFiConnection();
-  sendData(vocIndex, co2);
+  if (connectWiFi())
+    sendData(vocIndex, co2);
   disconnectWiFi();
 }

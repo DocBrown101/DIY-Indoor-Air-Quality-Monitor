@@ -14,7 +14,7 @@
 
 // For a new version, today's date must be used here!
 /////////////////////////////////////////////////////
-#define FW_VERSION "2026-03-01"                    //
+#define FW_VERSION "2026-12-15"                    //
 /////////////////////////////////////////////////////
 
 void setupUpdateServiceAndUpdate()

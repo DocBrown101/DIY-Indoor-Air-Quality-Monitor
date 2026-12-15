@@ -45,7 +45,9 @@ namespace LcdDisplay
                 isOn = true;
                 break;
             case Co2AlarmTriggered:
-                (previousQuality == VocAlarmTriggered) ? lcd.setRGB(255, 0, 0) : lcdFadeInRed();
+                isButtonTriggered = false;
+                onSince = 0UL;
+                lcd.setRGB(255, 0, 0);
                 isOn = true;
                 break;
             case VocAlarmTriggered:
@@ -80,6 +82,13 @@ namespace LcdDisplay
 
     void onBacklightButtonClick()
     {
+        if (previousQuality == Co2AlarmTriggered)
+        {
+            isOn ? lcd.closeBacklight() : lcd.setRGB(255, 0, 0);
+            isOn = !isOn;
+            return;
+        }
+
         isOn ? lcdFadeOut() : lcdFadeIn();
         isOn = !isOn;
         isButtonTriggered = isOn;

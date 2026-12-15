@@ -2,12 +2,10 @@
 
 #if defined(ESP32)
   #define DEVICE "ESP32"
-  #include <WiFiMulti.h>
-  WiFiMulti wifiMulti;
+  #include <WiFi.h>
 #elif defined(ESP8266)
   #define DEVICE "ESP8266"
-  #include <ESP8266WiFiMulti.h>
-  ESP8266WiFiMulti wifiMulti;
+  #include <ESP8266WiFi.h>
 #else
   #error "Unsupported platform"
 #endif
@@ -16,33 +14,27 @@
 #include "wifiCredentials.h"
 
 namespace WiFiConfig {
-  constexpr uint16_t RETRY_DELAY_MS = 500;
+  constexpr unsigned long CONNECT_TIMEOUT_MS = 5000;
 }
 
-void waitForWiFiConnection() {
-  while (wifiMulti.run() != WL_CONNECTED) {
-    debugPrint(".");
-    delay(WiFiConfig::RETRY_DELAY_MS);
-  }
-
-  debugPrintf("\n[WiFi] Connected to %s (IP: %s)\n",
-    WiFi.SSID().c_str(),
-    WiFi.localIP().toString().c_str()
-  );
-}
-
-void setupWiFi(bool connectImmediately = true) {
-  WiFi.mode(WIFI_STA);
-  wifiMulti.addAP(WIFI_SSID, WIFI_PASSWORD);
-
+bool connectWiFi() {
   debugPrintf("[WiFi] Device: %s – connecting to \"%s\"...\n",
     DEVICE,
     WIFI_SSID
   );
 
-  if (connectImmediately) {
-    waitForWiFiConnection();
+  WiFi.persistent(false);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  if (WiFi.waitForConnectResult(WiFiConfig::CONNECT_TIMEOUT_MS) != WL_CONNECTED) {
+    debugPrintln("[WiFi] Connection failed or timed out.");
+    return false;
   }
+
+  debugPrintf("[WiFi] Connected to %s (IP: %s)\n",
+    WiFi.SSID().c_str(),
+    WiFi.localIP().toString().c_str()
+  );
+  return true;
 }
 
 void disconnectWiFi() {

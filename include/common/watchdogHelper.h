@@ -13,10 +13,6 @@ void watchdog_init()
     esp_task_wdt_init(30, true); // Watchdog-Timer wird alle 30 Sekunden ausgelöst
     esp_task_wdt_add(NULL);      // Fügt den aktuellen Task zum Watchdog-Timer hinzu
 
-#elif defined(ESP8266)
-
-    wdt_enable(WDTO_30S); // Watchdog-Timer wird alle 30 Sekunden ausgelöst
-
 #endif
 }
 

@@ -31,17 +31,6 @@ void lcdFadeIn()
   }
 }
 
-void lcdFadeInRed()
-{
-  for (int i = 0; i < 255; i++)
-  {
-    lcd.setPWM(lcd.REG_RED, i);
-    delay(1);
-  }
-  lcd.setPWM(lcd.REG_GREEN, 0);
-  lcd.setPWM(lcd.REG_BLUE, 0);
-}
-
 void lcdFadeOutRed(bool setBacklightOff)
 {
   for (int i = 254; i >= 1; i--)

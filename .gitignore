@@ -1,4 +1,5 @@
 .pio
+/build/
 .vscode
 
 wifiCredentials.h

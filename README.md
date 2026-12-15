@@ -16,14 +16,16 @@ Reads VOC index, CO2, temperature, and humidity, displays results on an RGB LCD,
 
 - **Air quality thresholds** with visual backlight feedback:
   - CO2 warning ≥ 1600 ppm → dim white
-  - CO2 alarm ≥ 2000 ppm → pulsing red
+  - CO2 alarm ≥ 2000 ppm → red
   - VOC alarm ≥ 400 index → magenta
-- **Hysteresis** on CO2 alarms — requires 60 s sustained reading before triggering or resetting
+- **Hysteresis** on CO2 alarms — triggers after 60 s at or above 2000 ppm, resets after 60 s below 800 ppm
 - **InfluxDB integration** — pushes a data point roughly every 60 s
 - **OTA firmware updates** via HTTP on startup
+- **Offline operation** — skips the upload or startup update check if Wi-Fi doesn't connect within 5 s
 - **Hardware watchdog** — auto-restarts on hang
 
 - Button: short press toggles backlight, long press (2.5 s) factory-resets and restarts to check for updates
+  - During a CO2 alarm, a short press toggles between red and off for that alarm only. A new alarm always turns the backlight red.
 
 ## Getting Started
 
